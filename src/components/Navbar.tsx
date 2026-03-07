@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const links = ["About", "Services", "Testimonials", "Writing"];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,20 +23,17 @@ export default function Navbar() {
         scrolled ? "bg-white/90 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between py-5">
-        <a
-          href="#"
-          className="font-[family-name:var(--font-jakarta)] font-800 text-lg tracking-tight text-[var(--fg)]"
-        >
-          Marcus<span className="text-[var(--accent)]">.</span>
+      <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="#" className="font-[family-name:var(--font-jakarta)] font-extrabold text-lg tracking-tight text-[#0a0a0a]">
+          Marcus<span className="text-[#f97316]">.</span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">
-          {["About", "Services", "Testimonials", "Writing"].map((item) => (
+          {links.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="font-[family-name:var(--font-dm)] text-sm text-[var(--muted)] hover:text-[var(--fg)] transition-colors duration-200"
+              className="font-[family-name:var(--font-dm)] text-sm text-[#6b7280] hover:text-[#0a0a0a] transition-colors duration-200"
             >
               {item}
             </a>
@@ -43,15 +42,12 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center gap-2 bg-[var(--fg)] text-white font-[family-name:var(--font-jakarta)] font-600 text-sm px-5 py-2.5 rounded-full hover:bg-[var(--accent)] transition-colors duration-200"
+          className="hidden md:inline-flex items-center gap-2 bg-[#0a0a0a] text-white font-[family-name:var(--font-jakarta)] font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-[#f97316] transition-colors duration-200"
         >
           Book a call
         </a>
 
-        <button
-          className="md:hidden text-[var(--fg)]"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+        <button className="md:hidden text-[#0a0a0a]" onClick={() => setMenuOpen(!menuOpen)}>
           <div className="w-6 flex flex-col gap-1.5">
             <span className={`block h-0.5 bg-current transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
             <span className={`block h-0.5 bg-current transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -68,11 +64,11 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-white border-t border-gray-100 px-6 py-4 flex flex-col gap-4"
           >
-            {["About", "Services", "Testimonials", "Writing"].map((item) => (
+            {links.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="font-[family-name:var(--font-dm)] text-sm text-[var(--fg)]"
+                className="font-[family-name:var(--font-dm)] text-sm text-[#0a0a0a]"
                 onClick={() => setMenuOpen(false)}
               >
                 {item}
@@ -80,7 +76,7 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="inline-flex items-center justify-center bg-[var(--fg)] text-white font-[family-name:var(--font-jakarta)] font-600 text-sm px-5 py-2.5 rounded-full"
+              className="inline-flex items-center justify-center bg-[#0a0a0a] text-white font-[family-name:var(--font-jakarta)] font-semibold text-sm px-5 py-2.5 rounded-full"
               onClick={() => setMenuOpen(false)}
             >
               Book a call

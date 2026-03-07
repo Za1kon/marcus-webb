@@ -18,6 +18,16 @@ export const metadata: Metadata = {
   title: "Marcus Webb — Executive Coach & Leadership Advisor",
   description:
     "Helping founders and executives build with intention. 1:1 coaching, group programs, and keynote speaking.",
+  openGraph: {
+    title: "Marcus Webb — Executive Coach & Leadership Advisor",
+    description: "Helping founders and executives build with intention.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Marcus Webb — Executive Coach & Leadership Advisor",
+    description: "Helping founders and executives build with intention.",
+  },
 };
 
 export default function RootLayout({
